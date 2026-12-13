@@ -619,6 +619,13 @@ nav{flex:1;overflow-y:auto;padding:6px 0}
         <div style="font-size:11px;color:var(--slate);font-style:italic;margin-bottom:8px">Cette liste s'enrichit à chaque amélioration de l'application — vous pouvez vérifier ici ce qui a changé depuis votre dernière utilisation. Remise à zéro le 1er octobre 2026, au lancement de la bêta.</div>
         <div id="guide-changelog" style="font-size:12px;color:var(--ink);line-height:1.8">
           <div style="font-size:12px;line-height:1.65;margin-bottom:10px">
+            <div style="font-weight:700;color:var(--jade);margin-bottom:4px">Suivi du patient : gêne, PGIC, satisfaction (décembre 2026)</div>
+            <div>• Page 10+1 Questions, nouvelle carte « Suivi : évolution et satisfaction ». À chaque séance, la gêne liée au motif est notée de 0 à 10 ; celle de la 1re séance sert de point de départ.</div>
+            <div>• À partir de la 2e séance : impression globale de changement (PGIC, 7 niveaux, de « très nettement amélioré » à « très nettement aggravé »), satisfaction à l'égard des soins (5 niveaux) et commentaire du patient.</div>
+            <div>• Tolérance depuis la dernière séance (plusieurs choix : hématome, douleur au point, saignement, fatigue, somnolence, malaise, vertiges, aggravation transitoire, brûlure de moxa…). Un malaise, des vertiges, une aggravation transitoire ou une brûlure déclenchent un rappel de conduite à tenir.</div>
+            <div>• L'appli calcule l'évolution de la gêne depuis la 1re valeur (baisse ≥ 30 % : amélioration cliniquement pertinente ; ≥ 50 % : importante) et signale une aggravation ou une satisfaction faible. Le suivi apparaît dans la liste des séances, dans la vue d'une séance, dans l'export Excel et dans le contexte transmis à l'IA.</div>
+          </div>
+          <div style="font-size:12px;line-height:1.65;margin-bottom:10px">
             <div style="font-weight:700;color:var(--jade);margin-bottom:4px">Référentiel : pouls, langue et Ba Gang (décembre 2026)</div>
             <div>• Chapitre « Correspondances signes ↔ syndromes, Ba Gang » : quatre tableaux qui relient le pouls et la langue aux huit principes. La force du pouls et l'enduit disent vide ou plénitude ; la fréquence et la couleur disent froid ou chaleur. Il y a aussi les quatre combinaisons, les vides de Qi, de Sang, de Yang et de Yin, les tableaux mixtes et une méthode en trois questions.</div>
           </div>
@@ -944,6 +951,29 @@ nav{flex:1;overflow-y:auto;padding:6px 0}
             style="font-size:12px;border:1px solid var(--jade-md);border-radius:5px;padding:6px 8px;background:#fff;font-family:inherit;width:100%;box-sizing:border-box;resize:vertical"
             oninput="markDirty()"></textarea>
         </div>
+      </div>
+      <!-- SUIVI DU PATIENT (13/12/2026) : gêne 0-10 (point de départ à la 1re séance), PGIC et satisfaction à partir de la 2e -->
+      <div class="card" id="suivi-card" style="margin-bottom:12px">
+        <div class="ct">📈 Suivi : évolution et satisfaction</div>
+        <div id="suivi-histo" style="font-size:11px;color:var(--slate);margin-bottom:6px"></div>
+        <div class="f"><label style="font-size:10px;font-weight:700;color:var(--jade);text-transform:uppercase;letter-spacing:.3px">Gêne liée au motif aujourd'hui (0 = aucune, 10 = la pire imaginable)</label>
+          <div class="tr" data-suivi="sv-gene"><span class="tg" data-v="0" onclick="suiviChoix(this,'sv-gene')">0</span><span class="tg" data-v="1" onclick="suiviChoix(this,'sv-gene')">1</span><span class="tg" data-v="2" onclick="suiviChoix(this,'sv-gene')">2</span><span class="tg" data-v="3" onclick="suiviChoix(this,'sv-gene')">3</span><span class="tg" data-v="4" onclick="suiviChoix(this,'sv-gene')">4</span><span class="tg" data-v="5" onclick="suiviChoix(this,'sv-gene')">5</span><span class="tg" data-v="6" onclick="suiviChoix(this,'sv-gene')">6</span><span class="tg" data-v="7" onclick="suiviChoix(this,'sv-gene')">7</span><span class="tg" data-v="8" onclick="suiviChoix(this,'sv-gene')">8</span><span class="tg" data-v="9" onclick="suiviChoix(this,'sv-gene')">9</span><span class="tg" data-v="10" onclick="suiviChoix(this,'sv-gene')">10</span></div>
+          <input id="sv-gene" style="display:none"></div>
+        <div id="suivi-s1" style="font-size:11px;color:var(--slate);margin-top:4px">1re séance : seule la gêne est notée, elle sert de point de départ. L'impression de changement et la satisfaction s'affichent à partir de la 2e séance.</div>
+        <div id="suivi-s2" style="display:none">
+          <div class="f" style="margin-top:8px"><label style="font-size:10px;font-weight:700;color:var(--jade);text-transform:uppercase;letter-spacing:.3px">Impression globale de changement (PGIC) — « Depuis le début des séances, comment décririez-vous l'évolution de votre état, pour le motif qui vous amène ? »</label>
+            <div class="tr" data-suivi="sv-pgic"><span class="tg" data-v="Très nettement amélioré" onclick="suiviChoix(this,'sv-pgic')">Très nettement amélioré</span><span class="tg" data-v="Nettement amélioré" onclick="suiviChoix(this,'sv-pgic')">Nettement amélioré</span><span class="tg" data-v="Légèrement amélioré" onclick="suiviChoix(this,'sv-pgic')">Légèrement amélioré</span><span class="tg" data-v="Inchangé" onclick="suiviChoix(this,'sv-pgic')">Inchangé</span><span class="tg" data-v="Légèrement aggravé" onclick="suiviChoix(this,'sv-pgic')">Légèrement aggravé</span><span class="tg" data-v="Nettement aggravé" onclick="suiviChoix(this,'sv-pgic')">Nettement aggravé</span><span class="tg" data-v="Très nettement aggravé" onclick="suiviChoix(this,'sv-pgic')">Très nettement aggravé</span></div>
+            <input id="sv-pgic" style="display:none"></div>
+          <div class="f" style="margin-top:8px"><label style="font-size:10px;font-weight:700;color:var(--jade);text-transform:uppercase;letter-spacing:.3px">Satisfaction — « Dans l'ensemble, êtes-vous satisfait(e) des soins reçus ? »</label>
+            <div class="tr" data-suivi="sv-satisf"><span class="tg" data-v="Très satisfait(e)" onclick="suiviChoix(this,'sv-satisf')">Très satisfait(e)</span><span class="tg" data-v="Satisfait(e)" onclick="suiviChoix(this,'sv-satisf')">Satisfait(e)</span><span class="tg" data-v="Moyennement satisfait(e)" onclick="suiviChoix(this,'sv-satisf')">Moyennement satisfait(e)</span><span class="tg" data-v="Peu satisfait(e)" onclick="suiviChoix(this,'sv-satisf')">Peu satisfait(e)</span><span class="tg" data-v="Pas du tout satisfait(e)" onclick="suiviChoix(this,'sv-satisf')">Pas du tout satisfait(e)</span></div>
+            <input id="sv-satisf" style="display:none"></div>
+          <div class="f" style="margin-top:8px"><label style="font-size:10px;font-weight:700;color:var(--jade);text-transform:uppercase;letter-spacing:.3px">Tolérance depuis la dernière séance — « Avez-vous ressenti des effets après la dernière séance ? » (plusieurs choix possibles)</label>
+            <div class="tr" data-suivi="sv-tol"><span class="tg" data-v="Aucun effet indésirable" onclick="suiviTol(this)">Aucun effet indésirable</span><span class="tg" data-v="Hématome" onclick="suiviTol(this)">Hématome</span><span class="tg" data-v="Douleur au point de puncture" onclick="suiviTol(this)">Douleur au point de puncture</span><span class="tg" data-v="Saignement au retrait" onclick="suiviTol(this)">Saignement au retrait</span><span class="tg" data-v="Fatigue" onclick="suiviTol(this)">Fatigue</span><span class="tg" data-v="Somnolence" onclick="suiviTol(this)">Somnolence</span><span class="tg" data-v="Malaise (vagal)" onclick="suiviTol(this)">Malaise (vagal)</span><span class="tg" data-v="Vertiges" onclick="suiviTol(this)">Vertiges</span><span class="tg" data-v="Aggravation transitoire des symptômes" onclick="suiviTol(this)">Aggravation transitoire des symptômes</span><span class="tg" data-v="Brûlure (moxa)" onclick="suiviTol(this)">Brûlure (moxa)</span><span class="tg" data-v="Autre" onclick="suiviTol(this)">Autre</span></div>
+            <input id="sv-tol" style="display:none"></div>
+          <div class="f" style="margin-top:8px"><label style="font-size:10px;font-weight:700;color:var(--jade);text-transform:uppercase;letter-spacing:.3px">Commentaire du patient sur les soins</label>
+            <textarea id="sv-comment" rows="2" placeholder="Ce qui l'a aidé, ce qu'il aimerait changer, effets ressentis après la dernière séance…" oninput="markDirty()" style="font-size:12px;width:100%;box-sizing:border-box"></textarea></div>
+        </div>
+        <div id="suivi-bilan" style="margin-top:6px"></div>
       </div>
       <div id="ten-q"></div>
     </div>
@@ -4416,6 +4446,7 @@ function loadSeance(sc){
   s('s-points',syn.points);{const sp=document.getElementById('s-points');if(sp)sp.dataset.auto=sp.value;}['s-syndromes','s-principe'].forEach(id=>{const e=document.getElementById(id);if(e)e.dataset.auto=e.value;const a=document.getElementById(id+'-maj');if(a)a.style.display='none';});s('s-tech',syn.tech);s('s-duree',syn.duree);
   s('s-react',syn.react);s('s-conseils',syn.conseils);s('s-cr',syn.cr);s('s-rdv',syn.rdv);s('s-courrier',syn.courrier||'');
   s('dix-prep-notes',syn.prepNotes);
+  suiviCharger(sc.suivi);
   // Sync motif vers la bannière 10+1 Questions
   const motifInp=document.getElementById('dix-motif-input');
   // Pas de repli sur le motif initial de la fiche : newSeance le reprend pour la 1re séance seulement
@@ -4487,6 +4518,7 @@ function collectSc(){
     points:g('s-points'),tech:g('s-tech'),duree:g('s-duree'),
     react:g('s-react'),conseils:g('s-conseils'),cr:g('s-cr'),rdv:g('s-rdv'),courrier:g('s-courrier'),
     prepNotes:g('dix-prep-notes')};
+  sc.suivi=suiviCollecter();
   return sc;
 }
 async function saveSeance(){
@@ -4571,6 +4603,7 @@ function renderSeances(){
           ${ccmqFilled?'<span style="font-size:10px;padding:2px 7px;border-radius:20px;background:#F3E8FF;color:#4A235A">🏮 CCMQ</span>':''}
         </div>
         <div class="sc-mot">${motif}</div>
+        ${s.suivi&&(s.suivi.gene||s.suivi.pgic||s.suivi.satisf)?`<div style="font-size:10px;color:var(--jade);margin-top:2px">📈 ${_rhEsc([s.suivi.gene!==''&&s.suivi.gene!==undefined?'gêne '+s.suivi.gene+'/10':'',s.suivi.pgic,s.suivi.satisf].filter(Boolean).join(' · '))}</div>`:''}
         ${nb?`<div style="font-size:10px;color:var(--slate);margin-top:2px">${nb} point${nb>1?'s':''} réalisé${nb>1?'s':''}</div>`:''}
       </div>
       <div style="display:flex;gap:5px;flex-shrink:0">${btns}</div>
@@ -4675,6 +4708,7 @@ function viewScIdx(idx){
         <button onclick="this.closest('div[style*=fixed]').remove()" style="margin-left:auto;border:none;background:var(--cream2);border-radius:50%;width:32px;height:32px;font-size:18px;cursor:pointer;display:flex;align-items:center;justify-content:center">✕</button>
       </div>
       ${syn.motif?`<div style="background:var(--jade);color:#fff;border-radius:8px;padding:10px 14px;margin-bottom:12px;font-size:13px"><strong>Motif :</strong> ${syn.motif}</div>`:''}
+      ${(()=>{const t=suiviTexte(sc.suivi,(curPt.seances||[]).slice(0,idx));return t?`<div style="background:var(--jade-lt);border-radius:8px;padding:8px 14px;margin-bottom:12px;font-size:12px"><strong>📈 Suivi :</strong> ${_rhEsc(t)}</div>`:'';})()}
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
         <div>
           ${ccmqHtml!=='—'?`<div style="margin-bottom:10px"><div style="font-size:11px;font-weight:700;color:var(--gold);text-transform:uppercase;letter-spacing:.4px;margin-bottom:4px">CCMQ</div><div style="font-size:12px">${ccmqHtml}</div></div>`:''}
@@ -4759,6 +4793,76 @@ function loadScIdx(idx){
     showToast('Séance '+String(idx+1)+' chargée');
   }
 }
+// ══════ SUIVI DU PATIENT (13/12/2026) ══════
+// Gêne 0-10 (échelle numérique) à chaque séance, la 1re servant de point de départ ; à partir de la 2e séance,
+// impression globale de changement (PGIC, 7 niveaux : Guy 1976, Farrar 2001) et satisfaction à l'égard des soins.
+// Repères : PGIC « nettement » ou « très nettement amélioré » = changement cliniquement important ; baisse de la
+// gêne ≥ 30 % = amélioration cliniquement pertinente, ≥ 50 % = importante (IMMPACT, Dworkin 2008).
+const SUIVI_IDS = ['sv-gene','sv-pgic','sv-satisf'];
+function suiviChoix(el, id){
+  const on = !el.classList.contains('on');
+  el.parentElement.querySelectorAll('.tg').forEach(t => t.classList.remove('on'));
+  if(on) el.classList.add('on');
+  const inp = document.getElementById(id); if(inp) inp.value = on ? el.dataset.v : '';
+  markDirty(); suiviMaj();
+}
+function suiviTol(el){
+  const aucun = el.dataset.v === 'Aucun effet indésirable', grp = el.parentElement;
+  el.classList.toggle('on');
+  if(el.classList.contains('on')) grp.querySelectorAll('.tg.on').forEach(t => { if(t !== el && (aucun || t.dataset.v === 'Aucun effet indésirable')) t.classList.remove('on'); });
+  const inp = document.getElementById('sv-tol'); if(inp) inp.value = [...grp.querySelectorAll('.tg.on')].map(t => t.dataset.v).join(', ');
+  markDirty(); suiviMaj();
+}
+function suiviCharger(sv){
+  sv = sv || {};
+  const val = {'sv-gene':sv.gene, 'sv-pgic':sv.pgic, 'sv-satisf':sv.satisf};
+  SUIVI_IDS.forEach(id => { const inp = document.getElementById(id); if(inp) inp.value = val[id] || '';
+    document.querySelectorAll('[data-suivi="'+id+'"] .tg').forEach(t => t.classList.toggle('on', t.dataset.v === (val[id]||''))); });
+  const c = document.getElementById('sv-comment'); if(c) c.value = sv.comment || '';
+  const tol = (sv.tolerance||'').split(',').map(x => x.trim()).filter(Boolean), it = document.getElementById('sv-tol'); if(it) it.value = tol.join(', ');
+  document.querySelectorAll('[data-suivi="sv-tol"] .tg').forEach(t => t.classList.toggle('on', tol.includes(t.dataset.v)));
+}
+function suiviCollecter(){
+  const g = id => (document.getElementById(id)||{}).value || '';
+  return {gene:g('sv-gene'), pgic:g('sv-pgic'), satisf:g('sv-satisf'), tolerance:g('sv-tol'), comment:g('sv-comment')};
+}
+// Rang de la séance affichée (0 = 1re) et séances qui la précèdent
+function _suiviRang(){ const n = (curPt?.seances||[]).length; return curScIdx!==null ? curScIdx : n; }
+function _suiviPrecedentes(){ return (curPt?.seances||[]).slice(0, _suiviRang()); }
+// Évolution de la gêne entre la 1re valeur notée et la valeur du jour
+function suiviEvolutionGene(prec, geneJour){
+  const base = prec.map(s => s.suivi?.gene).find(v => v !== undefined && v !== '');
+  if(base === undefined || geneJour === '' || geneJour === undefined) return null;
+  const b = +base, j = +geneJour, pct = b > 0 ? Math.round((b - j) / b * 100) : null;
+  const niveau = pct === null ? '' : pct >= 50 ? 'amélioration importante (baisse ≥ 50 %)' : pct >= 30 ? 'amélioration cliniquement pertinente (baisse ≥ 30 %)' : pct > 0 ? 'amélioration modeste (baisse < 30 %)' : pct === 0 ? 'inchangée' : 'aggravation';
+  return {base:b, jour:j, pct, niveau};
+}
+function suiviTexte(sv, prec){
+  sv = sv || {}; const ev = suiviEvolutionGene(prec||[], sv.gene);
+  return [sv.gene!==undefined&&sv.gene!=='' ? 'gêne '+sv.gene+'/10'+(ev ? ' (1re valeur notée : '+ev.base+'/10'+(ev.pct!==null?', '+(ev.pct>0?'−':'+')+Math.abs(ev.pct)+' %':'')+')' : '') : '',
+    sv.pgic ? 'impression globale de changement (PGIC) : '+sv.pgic : '',
+    sv.satisf ? 'satisfaction : '+sv.satisf : '',
+    sv.tolerance ? 'tolérance depuis la dernière séance : '+sv.tolerance : '',
+    sv.comment ? 'commentaire : '+sv.comment : ''].filter(Boolean).join(' ; ');
+}
+function suiviMaj(){
+  const prec = _suiviPrecedentes(), deuxieme = prec.length > 0;
+  const s1 = document.getElementById('suivi-s1'), s2 = document.getElementById('suivi-s2');
+  if(s1) s1.style.display = deuxieme ? 'none' : ''; if(s2) s2.style.display = deuxieme ? '' : 'none';
+  const h = document.getElementById('suivi-histo');
+  if(h){ const l = prec.map((s,i) => [s, i]).filter(([s]) => s.suivi && (s.suivi.gene || s.suivi.pgic || s.suivi.satisf));
+    h.innerHTML = l.length ? 'Séances précédentes : ' + l.map(([s,i]) => '<span style="white-space:nowrap">N°'+(i+1)+' ('+fmtD(s.date)+') : '+_rhEsc([s.suivi.gene!==''&&s.suivi.gene!==undefined?'gêne '+s.suivi.gene+'/10':'', s.suivi.pgic, s.suivi.satisf].filter(Boolean).join(', '))+'</span>').join(' · ') : ''; }
+  const b = document.getElementById('suivi-bilan'); if(!b) return;
+  const sv = suiviCollecter(), ev = suiviEvolutionGene(prec, sv.gene), msg = [];
+  if(ev && ev.pct !== null) msg.push('Gêne : '+ev.base+' → '+ev.jour+'/10 ('+(ev.pct>0?'−':'+')+Math.abs(ev.pct)+' %) : '+ev.niveau+'.');
+  if(/^(Très nettement|Nettement) amélioré/.test(sv.pgic)) msg.push('PGIC : changement cliniquement important.');
+  if(/aggravé/.test(sv.pgic)) msg.push('PGIC : aggravation déclarée — revoir le diagnostic et la stratégie, et rechercher une cause médicale.');
+  if(/Malaise|Vertiges/.test(sv.tolerance||'')) msg.push('Malaise ou vertiges après la dernière séance : piquer allongé, moins de points et une stimulation plus douce, surveiller après la pose ; un malaise inhabituel justifie un avis médical.');
+  if(/Aggravation transitoire/.test(sv.tolerance||'')) msg.push('Aggravation transitoire : à distinguer d\'une aggravation durable (voir le PGIC) ; envisager une stimulation plus douce.');
+  if(/Brûlure/.test(sv.tolerance||'')) msg.push('Brûlure après moxibustion : examiner la zone, adapter la distance et la durée.');
+  if(/^(Peu|Pas du tout) satisfait/.test(sv.satisf)) msg.push('Satisfaction faible : en parler avec le patient (attentes, déroulement des séances, tolérance).');
+  b.innerHTML = msg.map(t => '<div style="font-size:11px;background:var(--jade-lt);border-radius:6px;padding:4px 8px;margin-bottom:3px">'+_rhEsc(t)+'</div>').join('');
+}
 function updDixInfo(){
   const sc=curScIdx!==null?curPt?.seances?.[curScIdx]:null;
   const a=document.getElementById('dix-sc');
@@ -4782,6 +4886,7 @@ function updDixInfo(){
   }
   renderDemandesMedecin();
   majTopMotif();
+  if(typeof suiviMaj==='function') suiviMaj();
 }
 
 // ── Bandeau du haut : motif de la séance (même valeur que « Motif de la séance » des 10+1 Questions) ──
@@ -6139,7 +6244,7 @@ function exportPatient(){
   const p=curPt,wb=XLSX.utils.book_new(),aoa=r=>XLSX.utils.aoa_to_sheet(r);
   XLSX.utils.book_append_sheet(wb,aoa([['DOSSIER MTC — '+p.prenom+' '+p.nom],[],['Nom',p.nom,'Prénom',p.prenom],['DDN',p.ddn,'Âge',p.age],['Sexe',p.sexe,'Profession',p.prof],['Tél',p.tel,'Email',p.email],['Motif',p.motif],[],['ATCD',p.atcd],['Traitements',p.traitement],['Allergies',p.allergies],['Mode de vie',p.vie]]),'Identité');
   (p.seances||[]).forEach((sc,i)=>{
-    const rows=[[`SÉANCE ${i+1} — ${fmtD(sc.date)}`],[],['MOTIF',sc.syn?.motif||''],[],['10+1 QUESTIONS'],['Question','Tags cochés','Notes','Analyse']];
+    const rows=[[`SÉANCE ${i+1} — ${fmtD(sc.date)}`],[],['MOTIF',sc.syn?.motif||''],['SUIVI — Gêne (0-10)',sc.suivi?.gene||''],['SUIVI — Impression globale de changement (PGIC)',sc.suivi?.pgic||''],['SUIVI — Satisfaction',sc.suivi?.satisf||''],['SUIVI — Tolérance depuis la dernière séance',sc.suivi?.tolerance||''],['SUIVI — Commentaire du patient',sc.suivi?.comment||''],[],['10+1 QUESTIONS'],['Question','Tags cochés','Notes','Analyse']];
     DIX_Q.forEach(q=>rows.push([q.lbl,(sc.q?.[q.id+'_t']||[]).join(', '),sc.q?.[q.id]||'',sc.q?.[q.id+'_a']||'']));
     rows.push([],['EXAMEN'],
       ['Langue — Forme',sc.ex?.lForme||''],['Langue — Épaisseur',sc.ex?.lEpaisseur||''],
@@ -6510,6 +6615,7 @@ function buildFullMotifPrompt(motifText){
   return `Tu es l'acupuncteur MTC en charge de ce patient. En te fondant sur tes recherches et connaissances (littérature MTC et médecine basée sur les preuves), établis toi-même le diagnostic syndromique et propose la prescription de points comme si tu voyais le patient en consultation.
 
 MOTIF (texte libre du praticien) : ${motifText}${_iaMotifNote(motifText)}
+SUIVI DÉCLARÉ PAR LE PATIENT : ${suiviTexte(suiviCollecter(), _suiviPrecedentes()) || 'nr'}
 
 PATIENT : ${p.age||'?'} ans, ${p.sexe||''}
 ATCD : ${p.atcd||'aucun'}
